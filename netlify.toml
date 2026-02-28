@@ -1,0 +1,20 @@
+# ==================== NETLIFY CONFIGURATION ====================
+# This file tells Netlify how to serve the static website
+
+[build]
+  publish = "."
+
+# Redirect all routes to index.html (single page)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data:; img-src 'self' https: data:; font-src 'self' https: data:"
